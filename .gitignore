@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+hand_policy/data/demos/*
+!hand_policy/data/demos/.gitkeep
+hand_policy/runs/*
+!hand_policy/runs/.gitkeep
+*.mp4
+*.png
+!docs/*.png
+.pytest_cache/
+.DS_Store

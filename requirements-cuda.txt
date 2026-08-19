@@ -1,0 +1,16 @@
+# RTX 4090 box (Linux + CUDA 12) -- all serious training.
+#
+# Keep jax and torch on the SAME CUDA runtime so the dlpack handoff in
+# envs/mjx_vec_env.py stays zero-copy.
+#
+#   uv venv --python 3.11 .venv
+#   uv pip install --python .venv/bin/python -r requirements-cuda.txt
+#   uv pip install --python .venv/bin/python -e ".[dev]"
+#
+# Then: XLA_PYTHON_CLIENT_MEM_FRACTION=0.6 python -m hand_policy.scripts.check_install
+# (JAX preallocates 75% of VRAM by default and torch will then OOM. See docs/GOTCHAS.md.)
+
+--extra-index-url https://download.pytorch.org/whl/cu124
+jax[cuda12]==0.10.2
+torch>=2.4
+torchvision>=0.19

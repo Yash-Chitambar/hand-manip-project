@@ -1,0 +1,13 @@
+# Mac mini (Apple Silicon, 64 GB) -- prototyping, dataset work, diffusion/BC training, eval.
+#
+# JAX runs on CPU here. jax-metal exists but is unreliable for MJX -- do NOT install it.
+# These are the exact versions verified working on macOS 15 / arm64 on 2026-08-18.
+#
+#   uv venv --python 3.11 .venv
+#   uv pip install --python .venv/bin/python -r requirements-mac.txt
+#   uv pip install --python .venv/bin/python -e ".[dev]"
+
+jax==0.10.2
+jaxlib==0.10.2
+torch>=2.4          # MPS backend for diffusion / BC training
+torchvision>=0.19

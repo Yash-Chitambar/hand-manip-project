@@ -1,0 +1,40 @@
+[project]
+name = "hand-policy"
+version = "0.1.0"
+description = "Dexterous in-hand manipulation: PPO vs Diffusion Policy vs visuomotor BC+RL"
+requires-python = ">=3.11,<3.13"
+
+# Platform-agnostic core. JAX/torch backends are pinned per-machine in
+# requirements-mac.txt / requirements-cuda.txt -- install one of those FIRST.
+# Verified-working set as of 2026-08-18 (macOS arm64). Upper bounds are there because
+# playground 0.2.0 + jax >= 0.6 need the shim in hand_policy/envs/_compat.py -- read it before
+# you bump anything.
+dependencies = [
+  "mujoco==3.11.0",
+  "mujoco-mjx==3.11.0",
+  "playground==0.2.0",            # imported as `mujoco_playground`
+  "brax==0.14.2",
+  "flax>=0.12",
+  "numpy>=2.0",
+  "h5py>=3.11",
+  "tqdm>=4.66",
+  "tensorboard>=2.17",
+  "matplotlib>=3.9",
+  "imageio[ffmpeg]>=2.35",
+  "mediapy>=1.2",
+  "tyro>=0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "ipykernel>=6.29"]
+
+[tool.setuptools.packages.find]
+include = ["hand_policy*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["hand_policy/tests"]
+markers = ["slow: needs a real sim rollout or GPU"]
